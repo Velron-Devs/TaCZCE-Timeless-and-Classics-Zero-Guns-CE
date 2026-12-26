@@ -63,7 +63,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.gradle_props.outputs.release_version }}
-          name: Timeless & Classics Guns: Zero CE ${{ steps.gradle_props.outputs.release_version }}
+          name: "Timeless & Classics Guns: Zero CE ${{ steps.gradle_props.outputs.release_version }}"
           generate_release_notes: true
           files: |
             build/libs/TimelessClassicsGunsZeroCE-${{ steps.gradle_props.outputs.mc_version }}-${{ steps.gradle_props.outputs.mod_version }}-NeoForge.jar
