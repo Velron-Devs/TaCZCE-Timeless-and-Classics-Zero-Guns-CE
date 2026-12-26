@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/copper"
+    },
+    "B": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "pattern": [
+    "AAAAAAA",
+    "AAAAAAA",
+    "ABBB   "
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": "{AmmoId:\"tacz:762x39\"}",
+      "minecraft:max_stack_size": 60
+    },
+    "count": 35,
+    "id": "tacz:ammo"
+  },
+  "show_notification": false
+}

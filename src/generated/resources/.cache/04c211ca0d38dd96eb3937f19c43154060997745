@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-26T17:52:00.9470281	Network Loot Tables: refinedstorage
+344cc8d0b59b9d0d1154c972b9eaafa24f9b9e94 data/tacz/loot_table/blocks/rs_ammo_workbench.json
+c00a92b80c8e42a38354c89135288ea6e79fc09a data/tacz/loot_table/blocks/rs_attachment_workbench.json
+e7902625a1e5e3d6f16996f506c9b58054b32299 data/tacz/loot_table/blocks/rs_gun_smith_table.json

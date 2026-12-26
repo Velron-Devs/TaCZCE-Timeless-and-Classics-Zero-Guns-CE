@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-26T17:52:00.8548321	Network Block States and Models: ae2
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/ae_ammo_workbench.json
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/ae_attachment_workbench.json
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/ae_gun_smith_table.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/ae_ammo_workbench.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/ae_attachment_workbench.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/ae_gun_smith_table.json
+5f4345fc452b033fe8503de546ad30ced65276cb assets/tacz/models/item/ae_wireless_ammo_box.json

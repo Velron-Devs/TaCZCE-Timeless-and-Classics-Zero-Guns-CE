@@ -1,0 +1,7 @@
+# BUILDS THE JARS JITPACK SERVES TO THE MODS THAT COMPILE AGAINST TIMELESS & CLASSICS GUNS: ZERO CE
+jdk:
+  - openjdk21
+# A TAG <modversion>-<loader>-<mcversion> (EXAMPLE 1.0.1-neoforge-1.21.1) IS SERVED AS
+# com.github.<owner>:<repository>:<tag>
+install:
+  - ./gradlew publishToMavenLocal -x test

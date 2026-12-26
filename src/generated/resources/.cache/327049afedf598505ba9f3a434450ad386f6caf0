@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-26T17:52:00.9411775	Tags for minecraft:item mod id tacz
+b04e5688ba52048b932ded6aae956c4001db240f data/minecraft/tags/item/dyeable.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/item/gun_pegboard/blacklist.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/item/gun_pegboard/whitelist.json

@@ -1,0 +1,19 @@
+// 1.21.1	2026-12-26T17:52:00.9260641	TACZ item models
+780a4a7db88b3f2c64b1ccdccd84a185a9a5b0e7 assets/tacz/models/item/ammo.json
+b176830b4d80c53f9c5b6048a33ae9ff08558b2d assets/tacz/models/item/ammo_box.json
+3da177789a6c37d01e40a5ce9ae8ef584b0ee5db assets/tacz/models/item/ammo_storage.json
+0648dafd93f5b4250ff3859e68b8131fa2d98651 assets/tacz/models/item/ammo_storage_diamond.json
+268a07f4007bc8e2e87d8bd56a88c89e02d8473c assets/tacz/models/item/ammo_storage_gold.json
+f7c3fd74af2a895de622a8e61957f230c080ec00 assets/tacz/models/item/attachment.json
+9c8c6dc9d0694f2dfe2ef1929e4091fce7588e2f assets/tacz/models/item/glow_gun_pegboard.json
+6477899e4ba0b1c9ef7095fcf29056bfd7a1b483 assets/tacz/models/item/gun_display_case.json
+2a2d98b07b56ace7f4783e04fac303746ba3fb83 assets/tacz/models/item/gun_pegboard.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/gun_smith_table.json
+2c8c32d785bfc59bf23083eff8838054ee580570 assets/tacz/models/item/m67.json
+2c8c32d785bfc59bf23083eff8838054ee580570 assets/tacz/models/item/modern_kinetic_gun.json
+d759772a95c81df183280323953823d10330ad9c assets/tacz/models/item/statue.json
+5480534fde75b3ade7ad78c0c37f1825e4058f48 assets/tacz/models/item/target.json
+bba5943179073fdac7cc1bca4caf947338f1019e assets/tacz/models/item/target_minecart.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/workbench_a.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/workbench_b.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/workbench_c.json

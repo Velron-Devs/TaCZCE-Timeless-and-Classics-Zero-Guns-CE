@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "refinedstorage"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "wireless_ammo_box"
+  ]
+}

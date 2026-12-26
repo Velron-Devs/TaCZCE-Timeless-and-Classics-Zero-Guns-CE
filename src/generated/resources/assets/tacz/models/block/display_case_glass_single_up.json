@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#1",
+          "uv": [
+            2.25,
+            6.875,
+            4.0,
+            8.75
+          ]
+        }
+      },
+      "from": [
+        1,
+        1,
+        5
+      ],
+      "rotation": {
+        "angle": 0.0,
+        "axis": "y",
+        "origin": [
+          8,
+          7.5,
+          9
+        ]
+      },
+      "to": [
+        15,
+        16,
+        5
+      ]
+    }
+  ],
+  "textures": {
+    "1": "tacz:block/display_case_all",
+    "particle": "minecraft:block/iron_block"
+  }
+}

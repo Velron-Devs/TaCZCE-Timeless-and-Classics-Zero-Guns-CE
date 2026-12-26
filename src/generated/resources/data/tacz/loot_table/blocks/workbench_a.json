@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "tacz:workbench_a",
+              "condition": "minecraft:block_state_property"
+            }
+          ],
+          "name": "tacz:workbench_a"
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:copy_custom_data",
+          "ops": [
+            {
+              "op": "replace",
+              "source": "BlockId",
+              "target": "BlockId"
+            }
+          ],
+          "source": "block_entity"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

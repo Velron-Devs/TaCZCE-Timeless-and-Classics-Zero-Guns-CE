@@ -1,0 +1,10 @@
+// 1.21.1	2026-12-26T17:52:00.8923701	TACZ block loot tables
+46711e9c1912909ded1820ba78572b679df40936 data/tacz/loot_table/blocks/glow_gun_pegboard.json
+e60b10202d2223b8ce3e52a80dcec183f676c30b data/tacz/loot_table/blocks/gun_display_case.json
+f0a8e51438cef0d1485596884dee993e8a428fc7 data/tacz/loot_table/blocks/gun_pegboard.json
+87eeb05eb469f77c59f465c7c71d159bf7c9353f data/tacz/loot_table/blocks/gun_smith_table.json
+decdbbecb16a82282e546d6f2944fa5c042bc713 data/tacz/loot_table/blocks/statue.json
+761d5e72143129b7a2192425d7f8932c105f3889 data/tacz/loot_table/blocks/target.json
+73f0f672c71454716e1f0bf02a4679bdba818bb7 data/tacz/loot_table/blocks/workbench_a.json
+6d9ab8e5a0804987b416f5c6ea9677b7ba973f48 data/tacz/loot_table/blocks/workbench_b.json
+5e70728dc01022242fbbb7db2e922b5c6bf6f4bc data/tacz/loot_table/blocks/workbench_c.json

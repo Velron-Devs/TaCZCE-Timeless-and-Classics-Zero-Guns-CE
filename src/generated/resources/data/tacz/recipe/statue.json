@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:chiseled_quartz_block"
+    },
+    "Q": {
+      "item": "minecraft:quartz_stairs"
+    },
+    "_": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "pattern": [
+    " _ ",
+    "QCQ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "tacz:statue"
+  }
+}

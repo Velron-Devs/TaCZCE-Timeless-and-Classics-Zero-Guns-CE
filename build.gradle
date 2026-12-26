@@ -1,0 +1,451 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+version = mcversion + "-" + mod_version + "-" + tag_lanzador
+group = mod_group_id
+
+base {
+    archivesName = mod_name
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+neoForge {
+    // Version de NeoForge a usar (antes iba como dependency "net.neoforged:neoforge:...").
+    version = neoversion
+
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            def world = findProperty('vm_world') ?: 'world'
+            if (world && file("run/saves/${world}").isDirectory()) {
+                programArguments.addAll '--quickPlaySingleplayer', world.toString()
+            }
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id,
+                                    '--all',
+                                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '**/.cache'
+}
+
+repositories {
+    mavenCentral()
+
+    // sodium, accelerated rendering, iris, carry on, shoulder surfing, framework, controllable,
+    // sable, create, create aeronautics, refined storage, sophisticated, jade
+    maven {
+        name = 'Curse Maven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+
+    // simplebedrockmodel, luaj, modern mekanism, applied energistics ce
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+        content {
+            includeGroup 'com.github.rtyley'
+            includeGroup 'com.github.FiguraMC.luaj'
+            includeGroup 'com.github.mcmodderanchor'
+            includeGroup 'com.github.Modern-Mods'
+            includeGroup 'com.github.Velron-Devs'
+        }
+    }
+
+    // cloth config, rei
+    maven {
+        name = 'Shedaniel'
+        url = 'https://maven.shedaniel.me'
+        content {
+            includeGroup 'me.shedaniel.cloth'
+            includeGroup 'me.shedaniel'
+        }
+    }
+
+    // player animation library
+    maven {
+        name = 'RedlanceMinecraft'
+        url = 'https://repo.redlance.org/public'
+        content {
+            includeGroup 'com.zigythebird'
+            includeGroup 'com.zigythebird.playeranim'
+        }
+    }
+
+    // player animator
+    maven {
+        name = 'KosmX'
+        url = 'https://maven.kosmx.dev'
+        content {
+            includeGroup 'dev.kosmx.player-anim'
+        }
+    }
+
+    // jei
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
+
+    // emi
+    maven {
+        name = 'SleepingTown'
+        url = 'https://repo.sleeping.town'
+        content {
+            includeGroup 'dev.emi'
+        }
+    }
+
+
+    // architectury (rei)
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev'
+        content {
+            includeGroup 'dev.architectury'
+        }
+    }
+
+    // sable companion, simulated
+    maven {
+        name = 'RyanHCode'
+        url = 'https://maven.ryanhcode.dev/releases'
+        content {
+            includeGroup 'dev.ryanhcode.sable-companion'
+            includeGroup 'dev.simulated_team.simulated'
+        }
+    }
+
+    // geckolib
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+
+    // wthit, bad packets
+    maven {
+        name = 'Bai'
+        url = 'https://maven2.bai.lol'
+        content {
+            includeGroup 'mcp.mobius.waila'
+            includeGroup 'lol.bai'
+        }
+    }
+
+    // curios api
+    maven {
+        name = 'TheIllusiveC4'
+        url = 'https://maven.theillusivec4.top/'
+        content {
+            includeGroup 'top.theillusivec4.curios'
+        }
+    }
+}
+
+dependencies {
+    // NeoForge: lo pone el plugin ModDevGradle (bloque neoForge)
+
+    // simple bedrock model
+    jarJar(implementation("com.github.mcmodderanchor:simplebedrockmodel:${simplebedrockmodel_version}"))
+
+    // commons math
+    jarJar(implementation("org.apache.commons:commons-math3:${commons_math_version}"))
+    additionalRuntimeClasspath "org.apache.commons:commons-math3:${commons_math_version}"
+
+    // luaj core
+    jarJar(implementation("com.github.FiguraMC.luaj:luaj-core:${luaj_version}"))
+    additionalRuntimeClasspath "com.github.FiguraMC.luaj:luaj-core:${luaj_version}"
+
+    // luaj jse
+    jarJar(implementation("com.github.FiguraMC.luaj:luaj-jse:${luaj_version}"))
+    additionalRuntimeClasspath "com.github.FiguraMC.luaj:luaj-jse:${luaj_version}"
+
+    // bcel
+    jarJar(implementation("org.apache.bcel:bcel:${bcel_version}"))
+    additionalRuntimeClasspath "org.apache.bcel:bcel:${bcel_version}"
+
+    // commonmark
+    implementation "org.commonmark:commonmark:${commonmark_version}"
+    additionalRuntimeClasspath "org.commonmark:commonmark:${commonmark_version}"
+
+    // mae
+    compileOnly "com.maydaymemory:mae:${mae_version}"
+
+    // cloth config
+    implementation "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+
+    // player animation library
+    // El jar ya trae el core y sus librerias dentro (jarJar)
+    compileOnly("com.zigythebird.playeranim:PlayerAnimationLibNeo:${player_animation_library_version}") {
+        transitive = false
+    }
+
+    // mochafloats (lo usa la API de player animation library; en el juego va dentro de su jar)
+    compileOnly("com.zigythebird:mochafloats:${mochafloats_version}") {
+        transitive = false
+    }
+
+    // player animator
+    compileOnly "dev.kosmx.player-anim:player-animation-lib-forge:${player_animation_lib_version}"
+
+    switch (runtime_playeranim_mod) {
+        case "pal":
+            runtimeOnly("com.zigythebird.playeranim:PlayerAnimationLibNeo:${player_animation_library_version}") {
+                transitive = false
+            }
+            break
+        case "playeranimator":
+            runtimeOnly "dev.kosmx.player-anim:player-animation-lib-forge:${player_animation_lib_version}"
+            break
+    }
+
+    // sodium
+    compileOnly "curse.maven:sodium-${sodium_id}:${sodium_file_id}"
+
+    // iris
+    compileOnly "curse.maven:irisshaders-${iris_id}:${iris_file_id}"
+
+    // accelerated rendering
+    compileOnly "curse.maven:accelerated-rendering-${acceleratedrendering_id}:${acceleratedrendering_file_id}"
+
+    // carry on
+    compileOnly "curse.maven:carry-on-${carryon_id}:${carryon_file_id}"
+
+    // shoulder surfing
+    compileOnly "curse.maven:shoulder-surfing-reloaded-${shouldersurfing_id}:${shouldersurfing_file_id}"
+
+    // framework
+    compileOnly "curse.maven:framework-${framework_id}:${framework_file_id}"
+
+    // controllable
+    compileOnly "curse.maven:controllable-${controllable_id}:${controllable_file_id}"
+
+    // Just Enough Items (jei)
+    compileOnly "mezz.jei:jei-${mcversion}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${mcversion}-neoforge-api:${jei_version}"
+
+    // emi
+    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+    compileOnly "dev.emi:emi-neoforge:${emi_version}"
+
+    // roughly enough items (Rei)
+    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
+     
+     switch (runtime_itemlist_mod) {
+        case "emi":
+            runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
+            break
+        case "rei":
+            runtimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+            break
+        case "jei":
+            runtimeOnly "mezz.jei:jei-${mcversion}-neoforge:${jei_version}"
+            break
+    }
+
+
+    // sable
+    implementation "curse.maven:sable-${sable_id}:${sable_file_id}"
+
+    // sable companion
+    compileOnly "dev.ryanhcode.sable-companion:sable-companion-common-${mcversion}:${sable_companion_version}"
+
+    // simulated
+    compileOnly("dev.simulated_team.simulated:simulated-neoforge-${mcversion}:${simulated_version}") {
+        transitive = false
+    }
+
+    // create
+    runtimeOnly "curse.maven:create-${create_id}:${create_file_id}"
+
+    // create aeronautics
+    runtimeOnly "curse.maven:create-aeronautics-${aeronautics_id}:${aeronautics_file_id}"
+
+    // applied energistics 2 / applied energistics ce
+    if (ae2_variant == 'ae2ce') {
+        implementation "com.github.Velron-Devs:Applied-Energistics-2-CE:${ae2ce_version}"
+    } else {
+        implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+    }
+
+    // guideme
+    implementation "org.appliedenergistics:guideme:${guideme_version}"
+
+    // refined storage
+    implementation "curse.maven:refined-storage-${refinedstorage_id}:${refinedstorage_file_id}"
+
+    // curios api
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    // geckolib
+    implementation "software.bernie.geckolib:geckolib-neoforge-${mcversion}:${geckolib_version}"
+
+    // sophisticated core
+    implementation "curse.maven:sophisticated-core-${sophisticatedcore_id}:${sophisticatedcore_file_id}"
+
+    // sophisticated backpacks
+    implementation "curse.maven:sophisticated-backpacks-${sophisticatedbackpacks_id}:${sophisticatedbackpacks_file_id}"
+
+    // sophisticated storage
+    implementation "curse.maven:sophisticated-storage-${sophisticatedstorage_id}:${sophisticatedstorage_file_id}"
+
+    // modern mekanism
+    implementation "com.github.Modern-Mods:Modern-Mekanism:${modernmekanism_version}"
+
+    // jade
+    compileOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
+
+    // wthit
+    compileOnly "mcp.mobius.waila:wthit-api:neo-${wthit_version}"
+
+    // jade / wthit en el juego (dev); wthit trae bad packets
+    switch (runtime_tooltip_mod) {
+        case "jade":
+            runtimeOnly "curse.maven:jade-${jade_id}:${jade_file_id}"
+            break
+        case "wthit":
+            runtimeOnly "mcp.mobius.waila:wthit:neo-${wthit_version}"
+            break
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+        minecraft_version: mcversion,
+        neo_version: neoversion,
+        loader_version: loader_version,
+        mod_id: mod_id,
+        mod_license: mod_license,
+        mod_name: mod_name,
+        mod_named: mod_named,
+        mod_version: mod_version,
+        mod_authors: mod_authors,
+        mod_description: mod_description,
+        acceleratedrendering_version: acceleratedrendering_version,
+        ae2_version: ae2_version,
+        botania_version: botania_version,
+        carryon_version: carryon_version,
+        cloth_config_version: cloth_config_version,
+        controllable_version: controllable_version,
+        create_version: create_version,
+        curios_version: curios_version,
+        geckolib_version: geckolib_version,
+        emi_version: emi_version,
+        guideme_version: guideme_version,
+        iris_version: iris_version,
+        jade_version: jade_version,
+        wthit_version: wthit_version,
+        jei_version: jei_version,
+        mekanism_version: mekanism_version,
+        oritech_version: oritech_version,
+        player_animation_library_version: player_animation_library_version,
+        player_animation_lib_version: player_animation_lib_version,
+        refinedstorage_version: refinedstorage_version,
+        rei_version: rei_version,
+        sable_version: sable_version,
+        shouldersurfing_version: shouldersurfing_version,
+        simulated_version: simulated_version,
+        sodium_version: sodium_version,
+        sophisticatedbackpacks_version: sophisticatedbackpacks_version,
+        sophisticatedcore_version: sophisticatedcore_version,
+        sophisticatedstorage_version: sophisticatedstorage_version,
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            "Specification-Title"     : mod_name,
+            "Specification-Vendor"    : mod_authors,
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.version,
+            "Implementation-Vendor"   : mod_authors,
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        register('maven', MavenPublication) {
+            groupId = project.group
+            // Same shape as the JitPack tag: <modversion>-<loader>-<mcversion>
+            version = "${mod_version}-${tag_lanzador.toLowerCase()}-${mcversion}"
+            artifactId = base.archivesName.get()
+            // only our jars: no dependencies are dragged into the projects that use them
+            artifact tasks.named('jar')
+            artifact tasks.named('sourcesJar')
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}

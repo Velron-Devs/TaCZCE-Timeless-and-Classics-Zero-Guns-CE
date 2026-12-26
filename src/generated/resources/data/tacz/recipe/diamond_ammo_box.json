@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:gems/diamond"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": "{Level:2}"
+    },
+    "count": 1,
+    "id": "tacz:ammo_box"
+  }
+}

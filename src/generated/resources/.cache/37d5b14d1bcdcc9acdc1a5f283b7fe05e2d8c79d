@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-26T17:52:00.9289398	Network Block States and Models: refinedstorage
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/rs_ammo_workbench.json
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/rs_attachment_workbench.json
+ac1e67904b3b77747e1151f00d89aead4b491679 assets/tacz/blockstates/rs_gun_smith_table.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/rs_ammo_workbench.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/rs_attachment_workbench.json
+e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets/tacz/models/item/rs_gun_smith_table.json
+965805b0fbf8d4e73c781bf5a7fede1cc7171762 assets/tacz/models/item/rs_wireless_ammo_box.json

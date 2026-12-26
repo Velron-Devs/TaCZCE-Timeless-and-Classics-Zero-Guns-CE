@@ -1,0 +1,10 @@
+{
+  "tacz:overlay": {
+    "entrypoints": {
+      "common": "velrondevs.tacz.guns.compat.wthit.TaczWthitCommonPlugin",
+      "client": "velrondevs.tacz.guns.compat.wthit.TaczWthitClientPlugin"
+    },
+    "side": "*",
+    "required": []
+  }
+}

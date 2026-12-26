@@ -1,0 +1,5 @@
+// 1.21.1	2026-12-26T17:52:00.9537256	Tags for minecraft:block mod id tacz
+83d449850a2521d3c45d985b28638ab221f827d3 data/minecraft/tags/block/mineable/pickaxe.json
+ce7730c8e7912cf25f3ad3da094b9e7fa0b742ae data/tacz/tags/block/bullet_ignore.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/block/interact_key/blacklist.json
+94524290a4201a5e234e91a618c018f015405a8a data/tacz/tags/block/interact_key/whitelist.json

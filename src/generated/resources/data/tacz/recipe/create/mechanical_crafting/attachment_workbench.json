@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:chest"
+    },
+    "C": {
+      "item": "minecraft:redstone_torch"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "G G",
+    "PBP"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": "{BlockId:\"tacz:attachment_workbench\"}"
+    },
+    "count": 1,
+    "id": "tacz:workbench_c"
+  },
+  "show_notification": false
+}

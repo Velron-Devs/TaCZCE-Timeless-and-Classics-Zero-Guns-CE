@@ -1,0 +1,235 @@
+modLoader = "javafml"
+loaderVersion = "[${loader_version},)"
+logoFile = "logo.png"
+authors = "${mod_authors}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_named}"
+description = '''
+${mod_description}
+'''
+
+[[mixins]]
+config = "tacz.mixins.json"
+
+[[mixins]]
+config = "tacz.compat.acceleratedrendering.mixins.json"
+
+[[mixins]]
+config = "tacz.compat.iris.mixins.json"
+
+[[mixins]]
+config = "tacz.compat.create.mixins.json"
+
+[[dependencies."${mod_id}"]]
+modId = "neoforge"
+type = "REQUIRED"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "minecraft"
+type = "REQUIRED"
+versionRange = "[${minecraft_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "curios"
+type = "REQUIRED"
+versionRange = "[${curios_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "geckolib"
+type = "REQUIRED"
+versionRange = "[${geckolib_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "ae2"
+type = "OPTIONAL"
+versionRange = "[${ae2_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "guideme"
+type = "OPTIONAL"
+versionRange = "[${guideme_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "refinedstorage"
+type = "OPTIONAL"
+versionRange = "[${refinedstorage_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sophisticatedcore"
+type = "OPTIONAL"
+versionRange = "[${sophisticatedcore_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sophisticatedbackpacks"
+type = "OPTIONAL"
+versionRange = "[${sophisticatedbackpacks_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sophisticatedstorage"
+type = "OPTIONAL"
+versionRange = "[${sophisticatedstorage_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "jade"
+type = "OPTIONAL"
+versionRange = "[${jade_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "wthit"
+type = "OPTIONAL"
+versionRange = "[${wthit_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "jei"
+type = "OPTIONAL"
+versionRange = "[${jei_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "emi"
+type = "OPTIONAL"
+versionRange = "[${emi_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "roughlyenoughitems"
+type = "OPTIONAL"
+versionRange = "[${rei_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "cloth_config"
+type = "OPTIONAL"
+versionRange = "[${cloth_config_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "player_animation_library"
+type = "OPTIONAL"
+versionRange = "[${player_animation_library_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "create"
+type = "OPTIONAL"
+versionRange = "[${create_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "botania"
+type = "OPTIONAL"
+versionRange = "[${botania_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "mekanism"
+type = "OPTIONAL"
+versionRange = "[${mekanism_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "oritech"
+type = "OPTIONAL"
+versionRange = "[${oritech_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "carryon"
+type = "OPTIONAL"
+versionRange = "[${carryon_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sable"
+type = "OPTIONAL"
+versionRange = "[${sable_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "simulated"
+type = "OPTIONAL"
+versionRange = "[${simulated_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sodium"
+type = "OPTIONAL"
+versionRange = "[${sodium_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "iris"
+type = "OPTIONAL"
+versionRange = "[${iris_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "shouldersurfing"
+type = "OPTIONAL"
+versionRange = "[${shouldersurfing_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "controllable"
+type = "OPTIONAL"
+versionRange = "[${controllable_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "acceleratedrendering"
+type = "OPTIONAL"
+versionRange = "[${acceleratedrendering_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies."${mod_id}"]]
+modId = "playeranimator"
+type = "OPTIONAL"
+versionRange = "[${player_animation_lib_version},)"
+ordering = "NONE"
+side = "CLIENT"

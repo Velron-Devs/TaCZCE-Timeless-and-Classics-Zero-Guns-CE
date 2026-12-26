@@ -25,7 +25,7 @@ for NeoForge 1.21.1.
 | | TaCZ (original) | TaCZ CE (this fork) |
 |---|---|---|
 | Loader and version | NeoForge 1.21.1 | NeoForge 1.21.1 |
-| Player animations | playerAnimator | Player Animation Library (existing gunpack animations still work) |
+| Player animations | playerAnimator | [Player Animation Library](https://www.curseforge.com/minecraft/mc-mods/player-animation-library) or [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator), both optional (existing gunpack animations still work; with both installed, Player Animation Library is used) |
 | Recipe viewers | JEI, EMI | JEI, EMI and REI |
 | Applied Energistics 2 / AE2 CE | No | ME versions of the three workbenches that craft from the network, and a wireless ammo box |
 | Refined Storage 2 | No | Refined versions of the three workbenches, and a wireless ammo box |

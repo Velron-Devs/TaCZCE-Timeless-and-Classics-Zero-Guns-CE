@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-26T17:52:00.8270892	Tags for minecraft:entity_type mod id tacz
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/entity_type/interact_key/blacklist.json
+b707d4d6286fc9394766ede0828199035ef6047f data/tacz/tags/entity_type/interact_key/whitelist.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/entity_type/pretend_melee_damage_on.json
+40edf96c0f7fd391ccce6bdd1e4c2e5ba63417a2 data/tacz/tags/entity_type/thermal_imaging/blacklist.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/entity_type/thermal_imaging/whitelist.json
+6f8bc3eb93347d4d15c38a3b7cfbd2b796ac201c data/tacz/tags/entity_type/use_magic_damage_on.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/tacz/tags/entity_type/use_void_damage_on.json

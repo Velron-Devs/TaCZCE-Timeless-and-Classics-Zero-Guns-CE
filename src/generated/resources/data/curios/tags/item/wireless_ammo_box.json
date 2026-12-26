@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tacz:ae_wireless_ammo_box",
+      "required": false
+    },
+    {
+      "id": "tacz:rs_wireless_ammo_box",
+      "required": false
+    }
+  ]
+}

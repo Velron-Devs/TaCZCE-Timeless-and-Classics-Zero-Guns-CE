@@ -1,0 +1,8 @@
+{
+  "icon": "tacz:slot/empty_ammo_pouch_slot",
+  "order": 190,
+  "size": 1,
+  "validators": [
+    "curios:tag"
+  ]
+}

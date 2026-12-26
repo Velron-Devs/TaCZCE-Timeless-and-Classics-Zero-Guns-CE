@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "SIS",
+    "L L",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tacz:ammo_pouch"
+  }
+}

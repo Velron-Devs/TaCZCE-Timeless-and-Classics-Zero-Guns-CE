@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "refinedstorage"
+        }
+      ]
+    }
+  ],
+  "icon": "tacz:slot/empty_wireless_ammo_box_slot",
+  "order": 191,
+  "size": 1,
+  "validators": [
+    "curios:tag"
+  ]
+}

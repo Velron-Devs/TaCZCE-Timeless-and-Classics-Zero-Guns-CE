@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "velrondevs.tacz.guns.mixin.common.create",
+  "plugin": "velrondevs.tacz.guns.mixin.common.create.CreateMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CrushingWheelKeepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

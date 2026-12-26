@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "tacz:ammo_box"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "CC",
+    "IB"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": "{BlockId:\"tacz:ammo_workbench\"}"
+    },
+    "count": 1,
+    "id": "tacz:workbench_a"
+  },
+  "show_notification": false
+}

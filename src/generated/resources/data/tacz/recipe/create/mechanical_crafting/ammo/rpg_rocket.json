@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "pattern": [
+    "ABBB",
+    "BBBB",
+    "BBBC",
+    "CCC "
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": "{AmmoId:\"tacz:rpg_rocket\"}",
+      "minecraft:max_stack_size": 6
+    },
+    "count": 1,
+    "id": "tacz:ammo"
+  },
+  "show_notification": false
+}

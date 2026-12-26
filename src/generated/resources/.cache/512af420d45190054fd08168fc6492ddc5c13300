@@ -1,0 +1,19 @@
+// 1.21.1	2026-12-26T17:52:00.8992138	TACZ recipes
+8b65bade7819de056f4fdc607b287e871068c9b0 data/tacz/recipe/ammo_storage.json
+7a6259b2dbfb5a8db9cd580a1d4f68dcd0c94d6a data/tacz/recipe/ammo_storage_diamond.json
+6202610a66fd664fbff0ad76244093742f38326c data/tacz/recipe/ammo_storage_gold.json
+48c6de58095fa22d5cc1ee414442ad57e4e2d1c3 data/tacz/recipe/ammo_workbench.json
+2202e87c4d6492c049c776f7fe2df7d5b5f6e2bd data/tacz/recipe/attachment_workbench.json
+564a65849ec1d6044b633b470f39ff0a1370a228 data/tacz/recipe/diamond_ammo_box.json
+5a51dd6af65e019ce13d17c5c53b2d352e772d47 data/tacz/recipe/glow_gun_pegboard.json
+a7f05126f3fbbfdac912d128862146a027628c5f data/tacz/recipe/gold_ammo_box.json
+770f6eea6cde119385719e504a60c10062bfc66b data/tacz/recipe/gunpowder.json
+aa0ae4d34dc3e8075a87120011cd44a792f0f69d data/tacz/recipe/gun_display_case.json
+8519d1d79aedf73e9687bdd6218c406550b7910d data/tacz/recipe/gun_pegboard.json
+4dfdbb7a9f5720eb7c95f63540e13be7ca7d6059 data/tacz/recipe/gun_pegboard_dye.json
+8625a546b47e3086746cfc46c609d33c6ef850e2 data/tacz/recipe/gun_smith_table.json
+5d184a54131273bcd9cdb95bf3ac19642d1f738e data/tacz/recipe/iron_ammo_box.json
+68e037e9ef033343151ad94284e880a85edc4da3 data/tacz/recipe/misc/blood_strike_1.json
+a446ed2aef1735c319dd0df511f055c9246ff841 data/tacz/recipe/statue.json
+4a38b07fc2a8742dc178af059d61ff8a79afe709 data/tacz/recipe/target.json
+de632df4714f18776c781dfc8cf9a25a23715d8a data/tacz/recipe/target_minecart.json

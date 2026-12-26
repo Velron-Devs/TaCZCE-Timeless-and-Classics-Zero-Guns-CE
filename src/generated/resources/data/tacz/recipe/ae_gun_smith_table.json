@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tacz:gun_smith_table"
+    },
+    {
+      "item": "ae2:interface"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "ae2:fluix_glass_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "tacz:ae_gun_smith_table"
+  }
+}

@@ -1,0 +1,114 @@
+package velrondevs.tacz.guns.resource.modifier;
+
+import com.google.common.collect.Maps;
+import velrondevs.tacz.guns.api.GunProperties;
+import velrondevs.tacz.guns.api.TimelessAPI;
+import velrondevs.tacz.guns.api.entity.IGunOperator;
+import velrondevs.tacz.guns.api.event.common.AttachmentPropertyEvent;
+import velrondevs.tacz.guns.api.item.IGun;
+import velrondevs.tacz.guns.api.modifier.IAttachmentModifier;
+import velrondevs.tacz.guns.entity.shooter.ShooterDataHolder;
+import velrondevs.tacz.guns.event.ChangeGunPropertyEvent;
+import velrondevs.tacz.guns.resource.manager.AttachmentScriptManager;
+import velrondevs.tacz.guns.resource.modifier.custom.*;
+import velrondevs.tacz.guns.resource.pojo.data.attachment.Modifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForge;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+public class AttachmentPropertyManager {
+    private static final Map<String, IAttachmentModifier<?, ?>> MODIFIERS = Maps.newLinkedHashMap();
+
+    public static void registerModifier() {
+        MODIFIERS.put(AdsModifier.ID, new AdsModifier());
+        MODIFIERS.put(AmmoSpeedModifier.ID, new AmmoSpeedModifier());
+        MODIFIERS.put(ArmorIgnoreModifier.ID, new ArmorIgnoreModifier());
+        MODIFIERS.put(DamageModifier.ID, new DamageModifier());
+        MODIFIERS.put(EffectiveRangeModifier.ID, new EffectiveRangeModifier());
+        MODIFIERS.put(ExplosionModifier.ID, new ExplosionModifier());
+        MODIFIERS.put(HeadShotModifier.ID, new HeadShotModifier());
+        MODIFIERS.put(IgniteModifier.ID, new IgniteModifier());
+        MODIFIERS.put(InaccuracyModifier.ID, new InaccuracyModifier());
+        MODIFIERS.put(KnockbackModifier.ID, new KnockbackModifier());
+        MODIFIERS.put(PierceModifier.ID, new PierceModifier());
+        MODIFIERS.put(RecoilPushModifier.ID, new RecoilPushModifier());
+        MODIFIERS.put(RecoilModifier.ID, new RecoilModifier());
+        MODIFIERS.put(RpmModifier.ID, new RpmModifier());
+        MODIFIERS.put(SilenceModifier.ID, new SilenceModifier());
+        MODIFIERS.put(WeightModifier.ID, new WeightModifier());
+        MODIFIERS.put(ExtraMovementModifier.ID, new ExtraMovementModifier());
+    }
+
+    public static Map<String, IAttachmentModifier<?, ?>> getModifiers() {
+        return MODIFIERS;
+    }
+
+    public static void postChangeEvent(LivingEntity shooter, ItemStack gunItem) {
+        if (!(gunItem.getItem() instanceof IGun iGun)) {
+            return;
+        }
+        ResourceLocation gunId = iGun.getGunId(gunItem);
+        TimelessAPI.getCommonGunIndex(gunId).ifPresent(index -> {
+            AttachmentCacheProperty cacheProperty = new AttachmentCacheProperty();
+            // 发布事件
+            AttachmentPropertyEvent event = new AttachmentPropertyEvent(shooter, gunItem, cacheProperty);
+            ChangeGunPropertyEvent.internalOnAttachmentPropertyEvent(event);
+
+            NeoForge.EVENT_BUS.post(event);
+            // 让脚本更新缓存
+            IGunOperator operator = IGunOperator.fromLivingEntity(shooter);
+            ShooterDataHolder dataHolder = operator.getDataHolder();
+            GunProperties.allCacheModifiableByScript().forEach((id, property) -> {
+                // noinspection rawtypes,unchecked
+                iGun.modifyProperty(dataHolder, gunItem, shooter, "modify_cached_property", property.name(), (Class) property.type(), cacheProperty.getCache(property));
+            });
+            // 更新实体的缓存对象
+            operator.updateCacheProperty(cacheProperty);
+        });
+    }
+
+    public static double eval(Modifier modifier, double defaultValue) {
+        return eval(Collections.singletonList(modifier), defaultValue);
+    }
+
+    public static double eval(List<Modifier> modifiers, double defaultValue) {
+        double addend = defaultValue;
+        double percent = 1;
+        double multiplier = 1;
+        for (Modifier modifier : modifiers) {
+            addend += modifier.getAddend();
+            percent += modifier.getPercent();
+            multiplier *= Math.max(modifier.getMultiplier(), 0f);
+        }
+        percent = Math.max(percent, 0f);
+        double value = addend * percent * multiplier;
+        for (Modifier modifier : modifiers) {
+            AttachmentScriptManager.CompiledScript function = modifier.getCompiledFunction();
+            if (function != null) {
+                value = function.eval(value, defaultValue);
+            }
+        }
+        return value;
+    }
+
+    public static boolean eval(List<Boolean> modified, boolean defaultValue) {
+        if (defaultValue) {
+            // 如果默认值为 true，那么只要有一个 false 就返回 false
+            return modified.stream().allMatch(s -> s);
+        } else {
+            // 如果默认值为 false，那么只要有一个 true 就返回 true
+            return modified.stream().anyMatch(s -> s);
+        }
+    }
+
+    public static double functionEval(double value, double defaultValue, String script) {
+        AttachmentScriptManager.CompiledScript function = AttachmentScriptManager.compile(script);
+        return function == null ? value : function.eval(value, defaultValue);
+    }
+}
